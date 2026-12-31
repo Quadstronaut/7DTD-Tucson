@@ -126,7 +126,7 @@ Then in game: **New Game → World: Pima County**.
 
 > [!NOTE]
 > The first build downloads several hundred DEM tiles and ~9k OSM ways; both are cached under `cache/` (gitignored). The prefab-metadata path in
-> `tucson/landmarks.py` (`PREFABS`) points at a Steam library on `G:` — edit it for your install.
+> `tucson/landmarks.py` (`PREFABS`) points at a Steam library on `G:`, and so does `GAME` in `tools/make_prefabs.py` — edit both for your install.
 
 <details>
 <summary><b>🧰 Other tools</b></summary>
@@ -137,7 +137,7 @@ Then in game: **New Game → World: Pima County**.
 | `python -m tucson.overlay` | hillshade + zone outlines debug image → `out/world/zones_overlay.png` |
 | `python -m tucson.footprint` | checks that each landmark's prefab is about the size of the real building |
 | `python -m tucson.lots` | writes flat coloured lot prefabs into `%APPDATA%\7DaysToDie\LocalPrefabs` |
-| `python tools/make_prefabs.py` | writes a test cube and lot slabs authored by `tucson/tts.py` |
+| `python tools/make_prefabs.py` | writes a test cube and lot slabs authored by `tucson/tts.py`, into LocalPrefabs, the user-data Mods folder and the game's Mods folder |
 | `python -m tucson.postedit "<world>"` | drops 3 test POIs + an asphalt stripe into a world (orientation / placement check) |
 
 </details>

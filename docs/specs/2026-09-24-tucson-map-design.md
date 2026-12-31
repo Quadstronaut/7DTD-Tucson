@@ -49,7 +49,7 @@ Landmark span ≈ **32 km E-W × 36 km N-S** → uniform scale ≈ 3.6 m/block a
 
 ## 5. Verified file-format facts (from installed game + real generated worlds)
 
-- `dtm.raw`: little-endian uint16, N×N, **block height = value/256**, **row 0 = south** (z = row − N/2).
+- `dtm.raw`: little-endian uint16, N×N, **block height = value/256**, **row 0 = south** (z = row − N/2). *Correction, 2026-12-31: the scale is 257, not 256 (`DTM_SCALE` in `assemble.py`, clamp 64000).*
 - `prefabs.xml`: `<decoration type="model" name=".." position="x,y,z" rotation="0-3"/>`, x/z **centered on map middle**.
   Y ≈ terrain height + prefab `YOffset` + 1 (fit on 400/400 placements, both corner and center anchors).
 - `biomes.png` (RWG output): RGBA at **1/8 scale**.
