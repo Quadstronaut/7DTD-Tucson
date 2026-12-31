@@ -82,8 +82,8 @@ flowchart LR
 
 | File | Written by | Format (verified) |
 |---|---|---|
-| `dtm.raw` | `assemble.write_dtm` | little-endian uint16, 10240², value = blocks × 256, **row 0 = south** |
-| `splat3.png` | `assemble.write_splat3` | RGBA 10240², asphalt `(255,0,0,255)`, **row 0 = north** |
+| `dtm.raw` | `assemble.write_dtm` | little-endian uint16, 10240², value = blocks × 257 (capped at 64000), **row 0 = south** |
+| `splat3.png` | `assemble.write_splat3` | RGBA 10240², asphalt `(255,0,0,255)`, gravel `(0,255,0,255)`, painted concrete lots `(0,0,255,255)`, **row 0 = north** |
 | `biomes.png` | `assemble.write_biomes` | RGBA at **1/8 scale**, row 0 = north, vanilla biome colors |
 | `prefabs.xml` | `assemble.write_prefabs` | `<decoration … position="minX,y,minZ" rotation="0-3"/>` |
 | `spawnpoints.xml` | `assemble.write_spawnpoints` | 12 points along I-10 / I-19, ≥ 400 blocks from the edge |
@@ -97,9 +97,10 @@ The game builds its own `*_processed` / `*_half` files on first load.
 <summary><b>🧭 How the scale works</b></summary>
 
 The real area is ~45 × 41 km. Instead of one uniform ratio, each axis has its own **piecewise-linear warp**
-(`[real_km, block]` control points in `data/world.toml`): landmark bands (downtown, UA, Old Tucson) get ~2.7 m/block,
-Davis-Monthan ~4.3, the Catalinas ~5.4, the Lemmon summit ~3.7. Because the axes are warped independently, Tucson's
-N-S / E-W mile grid stays perfectly straight.
+(`[real_km, block]` control points in `data/world.toml`): downtown and UA get about 2 m per block (so real road
+widths fit), the Skate Country to Davis-Monthan stretch about 2.2 to 3.6, the west wall about 4, and the run up
+the Catalinas about 6.5 to 7 (the Lemmon summit about 3.7). Because the axes are warped independently,
+Tucson's N-S / E-W mile grid stays perfectly straight.
 
 Vertically, a **knee curve** `[[650 m, 35], [1000 m, 48], [2800 m, 235]]` keeps the (really flat) basin in a narrow band and
 spends the height budget on the mountains.
@@ -125,7 +126,7 @@ Then in game: **New Game → World: Pima County**.
 
 > [!NOTE]
 > The first build downloads several hundred DEM tiles and ~9k OSM ways; both are cached under `cache/` (gitignored). The prefab-metadata path in
-> `tucson/landmarks.py` (`PREFABS`) points at a Steam library on `G:` — edit it for your install.
+> `tucson/landmarks.py` (`PREFABS`) points at a Steam library on `G:`, and so does `GAME` in `tools/make_prefabs.py` — edit both for your install.
 
 <details>
 <summary><b>🧰 Other tools</b></summary>
@@ -134,6 +135,9 @@ Then in game: **New Game → World: Pima County**.
 |---|---|
 | `python -m tucson.terrain` | warped heightmap + `biomes_source.png` for the Custom Height Map Importer mod (the old mod-based path) |
 | `python -m tucson.overlay` | hillshade + zone outlines debug image → `out/world/zones_overlay.png` |
+| `python -m tucson.footprint` | checks that each landmark's prefab is about the size of the real building |
+| `python -m tucson.lots` | writes flat coloured lot prefabs into `%APPDATA%\7DaysToDie\LocalPrefabs` |
+| `python tools/make_prefabs.py` | writes a test cube and lot slabs authored by `tucson/tts.py`, into LocalPrefabs, the user-data Mods folder and the game's Mods folder |
 | `python -m tucson.postedit "<world>"` | drops 3 test POIs + an asphalt stripe into a world (orientation / placement check) |
 
 </details>
